@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pop My Love ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --midnight-1:#0d0a26;
+    --midnight-2:#1c1650;
+    --midnight-3:#2c2170;
+    --rose:#ff6f91;
+    --rose-deep:#ff3f66;
+    --gold:#ffd27d;
+    --lavender:#d9c6ff;
+    --cream:#fff6f0;
+    --broken:#7d7aa3;
+    --shadow-glow: 0 0 40px rgba(255,111,145,0.35);
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+  html,
+body{
+    margin:0;
+    padding:0;
+    width:100%;
+    min-height:100%;
+    overflow-x:hidden;
+    overflow-y:auto;
+    background:#0d0a26;   /* same as your midnight color */
+}
+#app{
+    position:relative;
+    min-height:100vh;
+    overflow:visible;
+}
+
+  /* ---------- SKY BACKDROP ---------- */
+  #sky{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+  .star{
+    position:absolute;
+    width:2px; height:2px;
+    background:var(--cream);
+    border-radius:50%;
+    opacity:.7;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:.15; transform:scale(1); }
+    50%{ opacity:1; transform:scale(1.6); }
+  }
+  .firefly{
+    position:absolute;
+    width:4px; height:4px;
+    border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 8px 2px var(--gold);
+    animation: float-firefly linear infinite;
+    opacity:.8;
+  }
+  @keyframes float-firefly{
+    0%{ transform:translate(0,0); }
+    25%{ transform:translate(20px,-30px); }
+    50%{ transform:translate(-10px,-60px); }
+    75%{ transform:translate(15px,-90px); }
+    100%{ transform:translate(0,-120px); opacity:0; }
+  }
+  .cloud{
+    position:absolute;
+    background: rgba(217,198,255,0.06);
+    border-radius:50%;
+    filter: blur(6px);
+    animation: drift linear infinite;
+  }
+  @keyframes drift{
+    from{ transform:translateX(-10vw); }
+    to{ transform:translateX(110vw); }
+  }
+  .petal{
+    position:absolute;
+    width:9px; height:12px;
+    background: linear-gradient(135deg, var(--rose), var(--lavender));
+    border-radius: 70% 30% 70% 30%;
+    opacity:.55;
+    animation: petal-drift linear infinite;
+  }
+  @keyframes petal-drift{
+    0%{ transform: translate(0,0) rotate(0deg); }
+    50%{ transform: translate(40px, 55vh) rotate(190deg); }
+    100%{ transform: translate(-20px, 115vh) rotate(360deg); opacity:0; }
+  }
+  .shooting-star{
+    position:absolute;
+    width:2px; height:2px;
+    background:var(--cream);
+    border-radius:50%;
+    opacity:0;
+    animation: shoot 6s linear infinite;
+  }
+  .shooting-star::before{
+    content:'';
+    position:absolute;
+    top:50%; right:0;
+    width:90px; height:1px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.9), transparent);
+    transform: translateY(-50%);
+  }
+  @keyframes shoot{
+    0%{ opacity:0; transform: translate(0,0); }
+    2%{ opacity:1; }
+    18%{ opacity:1; transform: translate(-260px, 160px); }
+    24%{ opacity:0; transform: translate(-300px, 190px); }
+    100%{ opacity:0; }
+  }
+
+  /* Moon / love meter */
+  #moon-wrap{
+    position:absolute;
+    top:6%; left:50%;
+    transform:translateX(-50%);
+    width:110px; height:110px;
+    z-index:2;
+  }
+  #moon-glow{
+    position:absolute; inset:-30px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,210,125,0.35), transparent 70%);
+    transition: opacity .4s ease;
+  }
+  #moon-body{
+    position:absolute; inset:0;
+    border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #fff8e8, var(--gold) 60%, #e8b568 100%);
+    box-shadow: inset -10px -6px 20px rgba(0,0,0,0.25), 0 0 30px rgba(255,210,125,0.4);
+    overflow:hidden;
+  }
+  #moon-fill{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:0%;
+    background: linear-gradient(0deg, rgba(255,111,145,0.85), rgba(255,111,145,0.35));
+    transition: height .5s cubic-bezier(.4,1.4,.6,1);
+  }
+  .moon-heart{
+    position:absolute;
+    font-size:10px;
+    opacity:.55;
+  }
+
+  /* ---------- SCREENS ---------- */
+  .screen{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    min-height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    padding:30px 20px;
+
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+
+    transition:.6s;
+}
+
+  /* Scrollable confession screen */
+#screen-final-message{
+    justify-content:flex-start;
+    overflow-y:auto;
+    overflow-x:hidden;
+    padding:80px 20px 100px;
+    -webkit-overflow-scrolling:touch;
+}
+
+#final-message-text{
+    max-width:700px;
+    width:100%;
+    margin:auto;
+    text-align:center;
+}
+
+/* All typewriter letters should be white */
+#letter-text,
+#letter-text *,
+#letter-text-2,
+#letter-text-2 *,
+#final-message-text,
+#final-message-text *{
+    color: #ffffff !important;
+}
+
+#btn-to-question{
+    margin:40px auto;
+    display:block;
+}
+.screen.active{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+}
+
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--lavender);
+    margin-bottom:14px;
+    opacity:.85;
+  }
+  h1{
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    font-size:clamp(28px, 6vw, 46px);
+    margin:0 0 12px;
+    color:var(--cream);
+    text-shadow: 0 0 30px rgba(255,111,145,0.3);
+  }
+  p.sub{
+    font-size:16px;
+    color:var(--lavender);
+    max-width:420px;
+    line-height:1.6;
+    margin:0 auto 28px;
+  }
+  .btn{
+    font-family:'Quicksand', sans-serif;
+    font-weight:700;
+    font-size:16px;
+    letter-spacing:.02em;
+    color:var(--midnight-1);
+    background: linear-gradient(135deg, var(--gold), var(--rose));
+    border:none;
+    padding:15px 34px;
+    border-radius:100px;
+    cursor:pointer;
+    box-shadow: var(--shadow-glow);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .btn:hover{ transform: translateY(-2px) scale(1.03); box-shadow: 0 0 55px rgba(255,111,145,0.5); }
+  .btn:active{ transform: translateY(0) scale(.98); }
+  .btn.ghost{
+    background: rgba(255,255,255,0.08);
+    color: var(--cream);
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow:none;
+  }
+
+  .glass-card{
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius:24px;
+    padding:36px 30px;
+    max-width:420px;
+    width:100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  }
+
+  /* Loading */
+  #loading-bar{
+    width:180px; height:3px;
+    background:rgba(255,255,255,0.15);
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:20px;
+  }
+  #loading-fill{
+    width:0%; height:100%;
+    background: linear-gradient(90deg, var(--rose), var(--gold));
+    animation: loadfill 2.2s ease forwards;
+  }
+  @keyframes loadfill{ to{ width:100%; } }
+
+  /* Letter */
+  #letter-text{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-size:clamp(18px,3.6vw,24px);
+    line-height:1.9;
+    max-width:520px;
+    min-height:220px;
+    color:var(--cream);
+  }
+  .cursor-blink{
+    display:inline-block;
+    width:2px; height:1em;
+    background:var(--rose);
+    margin-left:2px;
+    vertical-align:-2px;
+    animation: blink 1s step-start infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  /* Instructions legend */
+  .legend{ display:flex; justify-content:center; gap:22px; margin:22px 0 4px; flex-wrap:wrap; }
+  .legend div{ font-size:13px; color:var(--lavender); display:flex; flex-direction:column; align-items:center; gap:4px; }
+  .legend span.emo{ font-size:26px; }
+
+  /* Countdown */
+  #countdown-num{
+    font-family:'Playfair Display', serif;
+    font-size:min(30vw, 160px);
+    font-weight:700;
+    color:var(--rose);
+    text-shadow: 0 0 60px rgba(255,111,145,0.6);
+  }
+
+  /* Game HUD */
+  #hud{
+    position:absolute; top:0; left:0; right:0;
+    display:flex; justify-content:space-between; align-items:flex-start;
+    padding:18px 20px;
+    z-index:6;
+    pointer-events:none;
+  }
+  .hud-chip{
+    background: rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.16);
+    backdrop-filter: blur(10px);
+    border-radius:16px;
+    padding:8px 16px;
+    font-weight:700;
+    font-size:15px;
+    display:flex; align-items:center; gap:6px;
+  }
+  #target-chip{
+    position:absolute; top:18px; left:50%; transform:translateX(-50%);
+    font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--lavender);
+    background: rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.14);
+    padding:6px 14px; border-radius:12px;
+  }
+
+  #game-field{
+    position:absolute; inset:0;
+    z-index:4;
+    overflow:hidden;
+  }
+  .falling{
+    position:absolute;
+    bottom:-60px;
+    cursor:pointer;
+    animation-name: rise;
+    animation-timing-function: linear;
+    will-change: transform;
+    touch-action: manipulation;
+  }
+  .falling svg{ display:block; width:100%; height:100%; }
+  .falling.broken{ animation-name: rise-wobble; }
+  @keyframes rise{
+    from{ transform: translateY(0) rotate(var(--rot-from)); }
+    to{ transform: translateY(-115vh) rotate(var(--rot-to)); }
+  }
+  @keyframes rise-wobble{
+    0%{ transform: translateY(0) translateX(0) rotate(var(--rot-from)); }
+    20%{ transform: translateY(-23vh) translateX(-6px) rotate(var(--rot-from)); }
+    40%{ transform: translateY(-46vh) translateX(6px) rotate(var(--rot-to)); }
+    60%{ transform: translateY(-69vh) translateX(-6px) rotate(var(--rot-from)); }
+    80%{ transform: translateY(-92vh) translateX(6px) rotate(var(--rot-to)); }
+    100%{ transform: translateY(-115vh) translateX(0) rotate(var(--rot-to)); }
+  }
+  .float-score{
+    position:absolute;
+    font-weight:700;
+    font-size:20px;
+    pointer-events:none;
+    animation: floatup 1s ease-out forwards;
+    z-index:7;
+  }
+  @keyframes floatup{
+    from{ opacity:1; transform:translateY(0); }
+    to{ opacity:0; transform:translateY(-60px); }
+  }
+
+  .milestone-toast{
+    position:absolute;
+    top:32%;
+    left:50%;
+    transform:translateX(-50%) translateY(10px);
+    background: rgba(255,255,255,0.1);
+    border:1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(12px);
+    padding:10px 22px;
+    border-radius:100px;
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-size:16px;
+    color:var(--cream);
+    opacity:0;
+    z-index:8;
+    animation: toast 2.2s ease forwards;
+    white-space:nowrap;
+  }
+  @keyframes toast{
+    0%{ opacity:0; transform:translateX(-50%) translateY(10px); }
+    15%{ opacity:1; transform:translateX(-50%) translateY(0); }
+    80%{ opacity:1; transform:translateX(-50%) translateY(0); }
+    100%{ opacity:0; transform:translateX(-50%) translateY(-10px); }
+  }
+
+  .confetti-piece{
+    position:absolute;
+    top:-20px;
+    border-radius:2px;
+    animation: confetti-fall linear forwards;
+  }
+  @keyframes confetti-fall{
+    to{ transform: translateY(115vh) rotate(600deg); opacity:.9; }
+  }
+
+  .rain-heart{
+    position:absolute;
+    top:-40px;
+    font-size:20px;
+    animation: heart-rain linear forwards;
+    opacity:.9;
+  }
+  @keyframes heart-rain{
+    to{ transform: translateY(115vh) rotate(30deg); opacity:0; }
+  }
+
+  #final-buttons{ display:flex; gap:16px; flex-wrap:wrap; justify-content:center; margin-top:10px; position:relative; }
+  #btn-runaway{
+    transition: transform .18s ease, left .28s ease, top .28s ease;
+  }
+  #btn-runaway.escaping{
+    position:fixed;
+  }
+
+  .giftbox{
+    font-size:110px;
+    cursor:pointer;
+    animation: gift-bounce 2.4s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px rgba(255,111,145,0.5));
+  }
+  @keyframes gift-bounce{
+    0%,100%{ transform: translateY(0) rotate(-2deg); }
+    50%{ transform: translateY(-10px) rotate(2deg); }
+  }
+  .giftbox.opened{ animation: gift-open .5s ease forwards; }
+  @keyframes gift-open{
+    0%{ transform: scale(1); }
+    40%{ transform: scale(1.25) rotate(-4deg); }
+    100%{ transform: scale(0); opacity:0; }
+  }
+
+  .lantern{
+    position:absolute;
+    bottom:-40px;
+    font-size:28px;
+    animation: lantern-rise linear forwards;
+    opacity:.9;
+  }
+  @keyframes lantern-rise{
+    to{ transform: translateY(-120vh) translateX(20px); opacity:0; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+  }
+
+  ::selection{ background: var(--rose); color:var(--midnight-1); }
+
+  button:focus-visible, .falling:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  #letter-text,
+#letter-text-2,
+#final-message-text{
+    width:100%;
+    max-width:700px;
+    margin:auto;
+    padding-bottom:80px;
+}
+
+@media (max-width:768px){
+
+    #letter-text,
+    #letter-text-2,
+    #final-message-text{
+        font-size:24px;
+        line-height:2;
+    }
+
+    .btn{
+        width:90%;
+        max-width:320px;
+    }
+
+}
+</style>
+</head>
+<body>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="Tum Hi Ho Aashiqui 2 320 Kbps.mp3" type="audio/mpeg">
+</audio>
+<div id="app">
+  <div id="sky"></div>
+
+  <div id="moon-wrap">
+    <div id="moon-glow"></div>
+    <div id="moon-body">
+      <div id="moon-fill"></div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="screen active" id="screen-loading">
+    <div class="eyebrow">for my cupcake</div>
+    <h1>I am sorryyyy</h1>
+    <div id="loading-bar"><div id="loading-fill"></div></div>
+  </div>
+
+  <!-- Welcome -->
+  <div class="screen" id="screen-welcome">
+    <div class="eyebrow">I just tried small things to make you happy</div>
+    <h1>For My Cupcake ❤️</h1>
+    <p class="sub">Please,Before you start, i am sorry for all the times i made you sad</p>
+    <button class="btn" id="btn-begin">Begin Our Story</button>
+  </div>
+
+  <!-- Letter -->
+  <div class="screen" id="screen-letter">
+    <div class="eyebrow">before the game</div>
+    <div id="letter-text"></div>
+    <button class="btn" id="btn-to-instructions" style="margin-top:30px; display:none;">One Little Challenge →</button>
+  </div>
+
+  <!-- Instructions -->
+  <div class="screen" id="screen-instructions">
+    <div class="glass-card">
+      <h1 style="font-size:26px;">Can You Catch My Love?</h1>
+      <p class="sub" style="margin-bottom:10px;">Pop only the pink hearts. Avoid the broken ones. Reach 200 points before time runs out.</p>
+      <div class="legend">
+        <div><span class="emo">❤️</span>+10<br>pink heart</div>
+        <div><span class="emo">💔</span>−15<br>broken heart</div>
+        <div><span class="emo">💛</span>+30<br>golden heart</div>
+      </div>
+      <button class="btn" id="btn-start-game" style="margin-top:18px;">Start Game</button>
+    </div>
+  </div>
+
+  <!-- Countdown -->
+  <div class="screen" id="screen-countdown">
+    <div id="countdown-num">3</div>
+  </div>
+
+  <!-- Game -->
+  <div class="screen" id="screen-game">
+    <div id="hud">
+      <div class="hud-chip">❤️ <span id="score-val">0</span></div>
+      <div class="hud-chip">⏱ <span id="timer-val">30</span>s</div>
+    </div>
+    <div id="target-chip">Target · 200</div>
+    <div id="game-field"></div>
+  </div>
+
+  <!-- Win -->
+  <div class="screen" id="screen-win">
+    <div class="eyebrow">you did it</div>
+    <h1>Congratulations ❤️</h1>
+    <p class="sub">You didn't just pop the hearts…<br>you stole mine.</p>
+    <button class="btn" id="btn-continue-story">Continue Our Story ❤️</button>
+  </div>
+
+  <!-- Lose -->
+  <div class="screen" id="screen-lose">
+    <div class="eyebrow">try again?</div>
+    <h1>Love isn't about being perfect.</h1>
+    <p class="sub">It's about trying again. ❤️</p>
+    <button class="btn" id="btn-retry">Play Again</button>
+  </div>
+
+  <!-- Final letter -->
+  <div class="screen" id="screen-final-letter">
+    <div id="letter-text-2" style="font-family:'Playfair Display', serif; font-style:italic; font-size:clamp(18px,3.6vw,24px); line-height:1.9; max-width:520px; min-height:200px;"></div>
+    <button class="btn" id="btn-to-giftbox" style="margin-top:26px; display:none;">Keep Going →</button>
+  </div>
+
+  <!-- Gift box surprise -->
+  <div class="screen" id="screen-giftbox">
+    <div class="eyebrow">one more thing</div>
+    <h1 style="font-size:24px; margin-bottom:22px;">There's a little something for you.</h1>
+    <div class="giftbox" id="giftbox-el">🎁</div>
+    <p class="sub" style="margin-top:22px;">tap the gift ❤️</p>
+  </div>
+
+  <!-- Final message after gift -->
+  <div class="screen" id="screen-final-message">
+    <div id="final-message-text" style="font-family:'Playfair Display', serif; font-style:italic; font-size:clamp(18px,3.6vw,24px); line-height:1.9; max-width:520px; min-height:200px;"></div>
+    <button class="btn" id="btn-to-question" style="margin-top:26px; display:none;">Keep Going →</button>
+  </div>
+
+  <!-- Final question -->
+  <div class="screen" id="screen-question">
+    <div class="eyebrow">one last thing</div>
+    <h1>Will you keep being my Cupcake and forgive me?</h1>
+    <div id="final-buttons">
+      <button class="btn" id="btn-yes">❤️ YES</button>
+      <button class="btn ghost" id="btn-runaway">🤍 Think Again 😄</button>
+    </div>
+  </div>
+
+  <!-- Ending -->
+  <div class="screen" id="screen-ending">
+    <div class="eyebrow">always</div>
+    <h1 style="font-size:clamp(26px,5vw,38px); line-height:1.5;">Thank you<br>for making<br>my world<br>beautiful.<br>My Cupckae❤️</h1>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= AUDIO (generated, no files needed) ================= */
+  let actx = null;
+  function ctx(){
+    if(!actx){ actx = new (window.AudioContext || window.webkitAudioContext)(); }
+    return actx;
+  }
+  function tone(freq, dur, type, gainStart, glideTo){
+    try{
+      const a = ctx();
+      const osc = a.createOscillator();
+      const gain = a.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, a.currentTime);
+      if(glideTo){ osc.frequency.exponentialRampToValueAtTime(glideTo, a.currentTime + dur); }
+      gain.gain.setValueAtTime(gainStart || 0.15, a.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + dur);
+      osc.connect(gain).connect(a.destination);
+      osc.start();
+      osc.stop(a.currentTime + dur);
+    }catch(e){ /* audio unsupported, ignore */ }
+  }
+  const sfx = {
+    pop: () => tone(660, .18, 'sine', .18, 880),
+    golden: () => { tone(880,.22,'sine',.18,1200); setTimeout(()=>tone(1100,.18,'sine',.14,1400),80); },
+    crack: () => tone(180, .28, 'sawtooth', .12, 90),
+    click: () => tone(500, .08, 'triangle', .1),
+    win: () => { [523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.35,'sine',.16),i*110)); }
+  };
+
+  /* ================= SKY ================= */
+  const sky = document.getElementById('sky');
+  function buildSky(){
+    const frag = document.createDocumentFragment();
+    for(let i=0;i<90;i++){
+      const s = document.createElement('div');
+      s.className='star';
+      s.style.left = Math.random()*100+'%';
+      s.style.top = Math.random()*70+'%';
+      s.style.animationDelay = (Math.random()*3)+'s';
+      s.style.animationDuration = (2+Math.random()*3)+'s';
+      frag.appendChild(s);
+    }
+    for(let i=0;i<3;i++){
+      const c = document.createElement('div');
+      c.className='cloud';
+      const w = 140+Math.random()*160;
+      c.style.width=w+'px'; c.style.height=(w*.4)+'px';
+      c.style.top=(10+Math.random()*30)+'%';
+      c.style.animationDuration=(40+Math.random()*30)+'s';
+      c.style.animationDelay=(-Math.random()*40)+'s';
+      frag.appendChild(c);
+    }
+    for(let i=0;i<14;i++){
+      const f = document.createElement('div');
+      f.className='firefly';
+      f.style.left = Math.random()*100+'%';
+      f.style.top = (60+Math.random()*35)+'%';
+      f.style.animationDuration = (5+Math.random()*4)+'s';
+      f.style.animationDelay = (Math.random()*6)+'s';
+      frag.appendChild(f);
+    }
+    sky.appendChild(frag);
+  }
+  buildSky();
+
+  /* moon decorative hearts (craters) */
+  const moonBody = document.getElementById('moon-body');
+  [[20,25],[60,55],[35,70],[70,20]].forEach(([x,y])=>{
+    const h = document.createElement('div');
+    h.className='moon-heart';
+    h.textContent='♡';
+    h.style.left=x+'%'; h.style.top=y+'%';
+    moonBody.appendChild(h);
+  });
+  const moonFill = document.getElementById('moon-fill');
+  const moonGlow = document.getElementById('moon-glow');
+  function setMoon(score, target){
+    const pct = Math.max(0, Math.min(100, (score/target)*100));
+    moonFill.style.height = pct+'%';
+    moonGlow.style.opacity = (0.3 + (pct/100)*0.9);
+  }
+
+  /* ================= SCREEN MANAGER ================= */
+  const screens = {};
+  document.querySelectorAll('.screen').forEach(s=>{ screens[s.id]=s; });
+  function show(id){
+    Object.values(screens).forEach(s=>s.classList.remove('active'));
+    screens[id].classList.add('active');
+  }
+
+  /* ================= LOADING -> WELCOME ================= */
+  setTimeout(()=>{ show('screen-welcome'); }, 2200);
+
+  /* ================= WELCOME -> LETTER ================= */
+ document.getElementById('btn-begin').addEventListener('click', ()=>{
+
+    sfx.click();
+
+    const music = document.getElementById("bgMusic");
+
+    music.volume = 0.35;
+
+    music.play().catch(()=>{});
+
+    show('screen-letter');
+
+    typeLetter();
+
+});
+
+  /* ================= TYPEWRITER LETTER ================= */
+  const letterLines = [
+    "My dearest Cupcake, I have write some lines for you",
+    "I don't care if the whole world goes silent. If you stop talking to me, my world goes mute.",
+    "you secretly stealing hearts? Because mine has been missing since I met you.",
+    "Vaade Toh Main Karta Nahi Chaand Taaron Ke Par Khushiyan Sabhi Khwaahish Teri Poori Kar Doon Main.",
+    "तिमी बोलिरहँदा आनन्द मान्ने यो मनलाई थाहा छ तिमी नबोल्दा कति छटपट्टी हुन्छ भनेर।",
+    "「一生一緒にいたい」",
+   
+  ];
+  function typeLetter(){
+    const el = document.getElementById('letter-text');
+    const btn = document.getElementById('btn-to-instructions');
+    el.innerHTML = '';
+    btn.style.display = 'none';
+    let li = 0, ci = 0;
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor-blink';
+
+    function typeChar(){
+      if(li >= letterLines.length){
+        cursor.remove();
+        btn.style.display = 'inline-block';
+        return;
+      }
+      const line = letterLines[li];
+      if(ci === 0){
+        const p = document.createElement('div');
+        p.style.marginBottom = '10px';
+        p.id = 'lline'+li;
+        el.appendChild(p);
+      }
+      const p = document.getElementById('lline'+li);
+      if(ci <= line.length){
+        p.textContent = line.slice(0, ci);
+        p.appendChild(cursor);
+        ci++;
+        setTimeout(typeChar, 28);
+      } else {
+        li++; ci = 0;
+        setTimeout(typeChar, 380);
+      }
+    }
+    typeChar();
+  }
+
+  document.getElementById('btn-to-instructions').addEventListener('click', ()=>{
+    sfx.click();
+    show('screen-instructions');
+  });
+
+  /* ================= INSTRUCTIONS -> COUNTDOWN -> GAME ================= */
+  document.getElementById('btn-start-game').addEventListener('click', ()=>{
+    sfx.click();
+    startCountdown();
+  });
+  document.getElementById('btn-retry').addEventListener('click', ()=>{
+    sfx.click();
+    startCountdown();
+  });
+
+  function startCountdown(){
+    show('screen-countdown');
+    const el = document.getElementById('countdown-num');
+    const seq = ['3','2','1','GO ❤️'];
+    let i = 0;
+    function step(){
+      el.textContent = seq[i];
+      el.style.animation = 'none';
+      void el.offsetWidth;
+      el.style.animation = 'popscale .5s ease';
+      i++;
+      if(i < seq.length){ setTimeout(step, 700); }
+      else { setTimeout(()=>{ show('screen-game'); startGame(); }, 550); }
+    }
+    step();
+  }
+  // scale keyframe injected dynamically
+  const styleTag = document.createElement('style');
+  styleTag.textContent = '@keyframes popscale{0%{transform:scale(.4);opacity:0;}60%{transform:scale(1.15);opacity:1;}100%{transform:scale(1);opacity:1;}}';
+  document.head.appendChild(styleTag);
+
+  /* ================= GAME ================= */
+  const TARGET = 200;
+  const DURATION = 30;
+  let score = 0;
+  let timeLeft = DURATION;
+  let gameTimer = null;
+  let spawnTimer = null;
+  let milestonesHit = new Set();
+  let gameStartedAt = 0;
+  let pinkStreak = 0;
+  let brokenStreak = 0;
+  let streakFlags = { five:false, ten:false, kindness:false };
+  const field = document.getElementById('game-field');
+  const scoreVal = document.getElementById('score-val');
+  const timerVal = document.getElementById('timer-val');
+
+  const milestones = {
+    50: "Your smile is my favorite place.",
+    100: "You're halfway to my heart.",
+    150: "Just a little more…",
+    200: "You unlocked something special…"
+  };
+
+  /* Crisp SVG hearts so it reads premium on every screen size */
+  let heartUid = 0;
+  function heartSVG(type){
+    const id = 'hg' + (heartUid++);
+    const path = "M32 56 C10 40 2 26 2 16 C2 4 12 -2 22 4 C27 7 30 12 32 16 C34 12 37 7 42 4 C52 -2 62 4 62 16 C62 26 54 40 32 56 Z";
+    if(type === 'broken'){
+      return `<svg viewBox="0 0 64 64"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#9b5a68"/><stop offset="100%" stop-color="#4a2a34"/></linearGradient></defs>
+        <path d="${path}" fill="url(#${id})"/>
+        <path d="M32 13 L26 27 L34 31 L27 45 L39 29 L30 25 Z" fill="#1c1650" opacity="0.9"/></svg>`;
+    }
+    if(type === 'golden'){
+      return `<svg viewBox="0 0 64 64"><defs><radialGradient id="${id}" cx="35%" cy="28%" r="75%">
+        <stop offset="0%" stop-color="#fffbe8"/><stop offset="45%" stop-color="#ffd27d"/><stop offset="100%" stop-color="#e8a83f"/></radialGradient></defs>
+        <path d="${path}" fill="url(#${id})" style="filter:drop-shadow(0 0 10px rgba(255,210,125,0.9))"/></svg>`;
+    }
+    return `<svg viewBox="0 0 64 64"><defs><radialGradient id="${id}" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#fff0f4"/><stop offset="45%" stop-color="#ff8fae"/><stop offset="100%" stop-color="#ff4d6d"/></radialGradient></defs>
+      <path d="${path}" fill="url(#${id})" style="filter:drop-shadow(0 0 8px rgba(255,111,145,0.8))"/></svg>`;
+  }
+
+  function startGame(){
+    score = 0; timeLeft = DURATION; milestonesHit = new Set();
+    pinkStreak = 0; brokenStreak = 0;
+    streakFlags = { five:false, ten:false, kindness:false };
+    gameStartedAt = Date.now();
+    scoreVal.textContent = '0';
+    timerVal.textContent = String(DURATION);
+    field.innerHTML = '';
+    setMoon(0, TARGET);
+
+    clearInterval(gameTimer);
+    clearInterval(spawnTimer);
+
+    gameTimer = setInterval(()=>{
+      timeLeft--;
+      timerVal.textContent = String(Math.max(0,timeLeft));
+      if(timeLeft <= 0){
+        endGame(score >= TARGET);
+      }
+    }, 1000);
+
+    spawnTimer = setInterval(spawnHeart, 550);
+    spawnHeart();
+  }
+
+  /* Difficulty progression: gentle start, more broken hearts in the middle,
+     golden hearts become a real possibility in the final stretch */
+  function pickType(){
+    const elapsed = (Date.now() - gameStartedAt) / 1000;
+    let goldenChance = 0.06, brokenChance = 0.18;
+    if(elapsed >= 20){ goldenChance = 0.16; brokenChance = 0.28; }
+    else if(elapsed >= 10){ goldenChance = 0.09; brokenChance = 0.34; }
+    const r = Math.random();
+    if(r < goldenChance) return 'golden';
+    if(r < goldenChance + brokenChance) return 'broken';
+    return 'pink';
+  }
+
+  function spawnHeart(){
+    const type = pickType();
+    const el = document.createElement('div');
+    el.className = 'falling' + (type === 'broken' ? ' broken' : '');
+    el.innerHTML = heartSVG(type);
+    const leftPct = 5 + Math.random()*90;
+    el.style.left = leftPct+'%';
+    const dur = 4 + Math.random()*3.2;
+    el.style.animationDuration = dur+'s';
+    const rotFrom = (Math.random()*30-15)+'deg';
+    const rotTo = (Math.random()*30-15)+'deg';
+    el.style.setProperty('--rot-from', rotFrom);
+    el.style.setProperty('--rot-to', rotTo);
+    const size = type==='golden' ? 40+Math.random()*10 : 36+Math.random()*14;
+    el.style.width = size+'px';
+    el.style.height = size+'px';
+
+    function cleanup(){ if(el.parentNode) el.parentNode.removeChild(el); }
+    el.addEventListener('animationend', cleanup);
+
+    el.addEventListener('pointerdown', (e)=>{
+      e.stopPropagation();
+      handlePop(el, type, e.clientX, e.clientY);
+    }, { passive:true });
+
+    field.appendChild(el);
+  }
+
+  function handlePop(el, type, x, y){
+    if(!el.parentNode) return;
+    const rect = field.getBoundingClientRect();
+    const localX = x - rect.left;
+    const localY = y - rect.top;
+
+    let delta = 10;
+    if(type === 'broken'){
+      delta = -15; sfx.crack(); shakeScreen();
+      brokenStreak++; pinkStreak = 0;
+      if(brokenStreak >= 3 && !streakFlags.kindness){
+        streakFlags.kindness = true;
+        showToast("Even broken hearts deserve kindness. ❤️");
+      }
+    } else {
+      brokenStreak = 0;
+      if(type === 'golden'){ delta = 30; sfx.golden(); burstSparkle(localX, localY); }
+      else { sfx.pop(); burstSparkle(localX, localY, true); }
+      pinkStreak++;
+      if(pinkStreak === 5 && !streakFlags.five){
+        streakFlags.five = true;
+        showToast("You're stealing my heart. ❤️");
+      } else if(pinkStreak === 10 && !streakFlags.ten){
+        streakFlags.ten = true;
+        showToast("Okay… now I'm definitely in love. 🌸");
+      }
+    }
+
+    score = Math.max(0, score + delta);
+    scoreVal.textContent = String(score);
+    setMoon(score, TARGET);
+
+    floatScore(localX, localY, delta);
+    el.remove();
+
+    Object.keys(milestones).forEach(m=>{
+      const mi = Number(m);
+      if(score >= mi && !milestonesHit.has(mi)){
+        milestonesHit.add(mi);
+        showToast(milestones[m]);
+      }
+    });
+
+    if(score >= TARGET){
+      endGame(true);
+    }
+  }
+
+  function floatScore(x,y,delta){
+    const f = document.createElement('div');
+    f.className = 'float-score';
+    f.style.left = x+'px';
+    f.style.top = y+'px';
+    f.style.color = delta < 0 ? '#ff8080' : (delta===30 ? 'var(--gold)' : 'var(--rose)');
+    f.textContent = (delta>0?'+':'') + delta;
+    field.appendChild(f);
+    setTimeout(()=>f.remove(), 1000);
+  }
+
+  function burstSparkle(x,y,small){
+    const n = small ? 5 : 9;
+    for(let i=0;i<n;i++){
+      const s = document.createElement('div');
+      s.textContent = '✨';
+      s.style.position='absolute';
+      s.style.left = x+'px'; s.style.top=y+'px';
+      s.style.fontSize = (small? 10 : 14)+'px';
+      s.style.pointerEvents='none';
+      s.style.transition = 'transform .6s ease, opacity .6s ease';
+      field.appendChild(s);
+      const ang = Math.random()*Math.PI*2;
+      const dist = 30+Math.random()*40;
+      requestAnimationFrame(()=>{
+        s.style.transform = `translate(${Math.cos(ang)*dist}px, ${Math.sin(ang)*dist}px)`;
+        s.style.opacity = '0';
+      });
+      setTimeout(()=>s.remove(), 650);
+    }
+  }
+
+  function shakeScreen(){
+    const app = document.getElementById('app');
+    app.style.transition='transform .08s ease';
+    app.style.transform='translateX(-6px)';
+    setTimeout(()=>{ app.style.transform='translateX(6px)'; },80);
+    setTimeout(()=>{ app.style.transform='translateX(0)'; },160);
+  }
+
+  function showToast(msg){
+    const t = document.createElement('div');
+    t.className = 'milestone-toast';
+    t.textContent = msg;
+    field.appendChild(t);
+    setTimeout(()=>t.remove(), 2200);
+  }
+
+  function endGame(won){
+    clearInterval(gameTimer);
+    clearInterval(spawnTimer);
+    field.innerHTML = '';
+    if(won){
+      sfx.win();
+      show('screen-win');
+      launchConfetti();
+      launchHeartRain();
+    } else {
+      show('screen-lose');
+    }
+  }
+
+  document.getElementById('btn-continue-story').addEventListener('click', ()=>{
+    sfx.click();
+    show('screen-final-letter');
+    typeFinalLetter();
+  });
+
+  /* ================= WIN EFFECTS ================= */
+  function launchConfetti(){
+    const colors = ['#ff6f91','#ffd27d','#d9c6ff','#fff6f0'];
+    for(let i=0;i<70;i++){
+      const c = document.createElement('div');
+      c.className='confetti-piece';
+      c.style.left = Math.random()*100+'%';
+      c.style.width = (5+Math.random()*5)+'px';
+      c.style.height = (8+Math.random()*8)+'px';
+      c.style.background = colors[Math.floor(Math.random()*colors.length)];
+      c.style.animationDuration = (2.5+Math.random()*2)+'s';
+      c.style.animationDelay = (Math.random()*0.6)+'s';
+      document.getElementById('app').appendChild(c);
+      setTimeout(()=>c.remove(), 5200);
+    }
+  }
+  function launchHeartRain(){
+    for(let i=0;i<24;i++){
+      const h = document.createElement('div');
+      h.className='rain-heart';
+      h.textContent = Math.random()<0.5?'❤️':'💗';
+      h.style.left = Math.random()*100+'%';
+      h.style.animationDuration = (3+Math.random()*2.5)+'s';
+      h.style.animationDelay = (Math.random()*1.2)+'s';
+      document.getElementById('app').appendChild(h);
+      setTimeout(()=>h.remove(), 6000);
+    }
+  }
+
+  /* ================= FINAL LETTER ================= */
+  const finalLines = [
+    "Dear Cupcake,",
+    "Maybe this started as a little game.",
+    "But my feelings never were.",
+    "Every heart you collected",
+    "was just another reminder",
+    "of how much you mean to me.",
+    "Thank you for making ordinary days",
+    "feel extraordinary. ❤️"
+  ];
+  function typeGeneric(lines, elId, btnId, idPrefix, speed, pause){
+    const el = document.getElementById(elId);
+    const btn = document.getElementById(btnId);
+    el.innerHTML = '';
+    btn.style.display = 'none';
+    let li=0, ci=0;
+    const cursor = document.createElement('span');
+    cursor.className='cursor-blink';
+    function typeChar(){
+      if(li >= lines.length){ cursor.remove(); btn.style.display='inline-block'; return; }
+      const line = lines[li];
+      if(ci===0){
+        const p = document.createElement('div');
+        p.style.marginBottom='10px';
+        p.id = idPrefix+li;
+        el.appendChild(p);
+      }
+      const p = document.getElementById(idPrefix+li);
+      if(ci<=line.length){
+        p.textContent = line.slice(0,ci);
+        p.appendChild(cursor);
+        ci++;
+        setTimeout(typeChar, speed);
+      } else {
+        li++; ci=0;
+        setTimeout(typeChar, pause);
+      }
+    }
+    typeChar();
+  }
+  function typeFinalLetter(){
+    typeGeneric(finalLines, 'letter-text-2', 'btn-to-giftbox', 'flline', 30, 380);
+  }
+
+  document.getElementById('btn-to-giftbox').addEventListener('click', ()=>{
+    sfx.click();
+    show('screen-giftbox');
+  });
+
+  /* ================= GIFT BOX SURPRISE ================= */
+  const giftMessageLines = [
+    "「あなたは私の全てです」,",
+    "There are billions of people in this world...,",
+    "Yet somehow, my heart chose you…",
+    "I don't know when it happened. ❤️",
+    "Maybe it was your smile.",
+    "Maybe it was your eyes Or maybe it was the way you made ordinary moments feel unforgettable.",
+    "You became my favorite thought...my favorite smile...., my favorite, what if.",
+    "I'm not asking for a perfect love story. I'm only asking for one chance....",
+    "One chance to hold your hand,to make you smile,",
+    "and to prove that choosing you, will always be the easiest decision I'll ever make.💖",
+    "- Your favorite person.",
+  ];
+  let giftOpened = false;
+  document.getElementById('giftbox-el').addEventListener('click', function(){
+    if(giftOpened) return;
+    giftOpened = true;
+    sfx.win();
+    this.classList.add('opened');
+    launchHeartRain();
+    setTimeout(()=>{
+      show('screen-final-message');
+      typeGeneric(giftMessageLines, 'final-message-text', 'btn-to-question', 'gmline', 32, 360);
+    }, 550);
+  });
+
+  document.getElementById('btn-to-question').addEventListener('click', ()=>{
+    sfx.click();
+    show('screen-question');
+  });
+
+  /* ================= FINAL QUESTION -> ENDING ================= */
+  function goEnding(){
+    sfx.win();
+    show('screen-ending');
+    launchHeartRain();
+    launchLanterns();
+  }
+  document.getElementById('btn-yes').addEventListener('click', goEnding);
+
+  /* "Think Again" playfully dodges away from taps/hovers — there is no way to say no */
+  const runawayBtn = document.getElementById('btn-runaway');
+  const runawayContainer = document.getElementById('final-buttons');
+  function dodgeRunaway(){
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const bw = runawayBtn.offsetWidth || 160, bh = runawayBtn.offsetHeight || 50;
+    const margin = 20;
+    const x = margin + Math.random()*(vw - bw - margin*2);
+    const y = margin + Math.random()*(vh - bh - margin*2);
+    runawayBtn.classList.add('escaping');
+    runawayBtn.style.left = x+'px';
+    runawayBtn.style.top = y+'px';
+  }
+  runawayBtn.addEventListener('pointerenter', (e)=>{
+    if(window.matchMedia('(pointer: fine)').matches){ dodgeRunaway(); }
+  });
+  runawayBtn.addEventListener('pointerdown', (e)=>{
+    e.preventDefault();
+    sfx.click();
+    dodgeRunaway();
+  });
+
+  function launchLanterns(){
+    for(let i=0;i<10;i++){
+      const l = document.createElement('div');
+      l.className='lantern';
+      l.textContent='🏮';
+      l.style.left = (5+Math.random()*90)+'%';
+      l.style.animationDuration = (7+Math.random()*4)+'s';
+      l.style.animationDelay = (Math.random()*3)+'s';
+      document.getElementById('app').appendChild(l);
+      setTimeout(()=>l.remove(), 12000);
+    }
+  }
+
+  /* ================= SHOOTING STARS & PETALS ================= */
+  function spawnShootingStar(){
+    const s = document.createElement('div');
+    s.className='shooting-star';
+    s.style.top = (5+Math.random()*30)+'%';
+    s.style.left = (40+Math.random()*50)+'%';
+    s.style.animationDelay = (Math.random()*2)+'s';
+    sky.appendChild(s);
+    setTimeout(()=>s.remove(), 6500);
+  }
+  setInterval(spawnShootingStar, 5000);
+  spawnShootingStar();
+
+  function spawnPetal(){
+    const p = document.createElement('div');
+    p.className='petal';
+    p.style.left = Math.random()*100+'%';
+    p.style.top = '-5%';
+    p.style.animationDuration = (10+Math.random()*8)+'s';
+    p.style.animationDelay = (Math.random()*4)+'s';
+    sky.appendChild(p);
+    setTimeout(()=>p.remove(), 20000);
+  }
+  for(let i=0;i<6;i++){ setTimeout(spawnPetal, i*1500); }
+  setInterval(spawnPetal, 4000);
+
+  /* Unlock audio context on first interaction (mobile requirement) */
+  document.body.addEventListener('pointerdown', ()=>{ try{ ctx(); }catch(e){} }, { once:true });
+
+})();
+</script>
+</body>
+</html>
